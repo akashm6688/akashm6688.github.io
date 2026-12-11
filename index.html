@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- =========================================================================
+         SEO & PAGE METADATA
+         ========================================================================= -->
+    <title>Akash M | Full-Stack Developer & AI Enthusiast</title>
+    <meta name="description" content="Portfolio of Akash M — Full-Stack Developer & AI Enthusiast building modern, scalable web applications and intelligent software solutions.">
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome 6 for crisp icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            200: '#c7d2fe',
+                            300: '#a5b4fc',
+                            400: '#818cf8',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            800: '#3730a3',
+                            900: '#312e81',
+                        },
+                        accent: {
+                            400: '#2dd4bf',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Print-friendly styles for the Resume Modal -->
+    <style>
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #resume-modal, #resume-modal * {
+                visibility: visible;
+            }
+            #resume-modal {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: white !important;
+                color: black !important;
+                box-shadow: none !important;
+                padding: 0 !important;
+                overflow: visible !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-primary-500 selection:text-white overflow-x-hidden">
+
+    <!-- =========================================================================
+         1. STICKY GLASSMORPHIC NAVIGATION BAR
+         ========================================================================= -->
+    <header class="fixed top-0 inset-x-0 z-40 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80 transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Brand Logo -->
+                <a href="#home" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-primary-600 to-accent-500 flex items-center justify-center text-white font-display font-bold text-lg shadow-md shadow-primary-500/20 group-hover:scale-105 transition-transform">
+                        AM
+                    </div>
+                    <span class="font-display font-bold text-lg sm:text-xl tracking-tight text-slate-900 dark:text-white">
+                        Akash<span class="text-primary-600 dark:text-primary-400">.dev</span>
+                    </span>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600 dark:text-slate-300">
+                    <a href="#about" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">About</a>
+                    <a href="#education" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Education</a>
+                    <a href="#skills" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Skills</a>
+                    <a href="#projects" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Projects</a>
+                    <a href="#contact" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Contact</a>
+                </nav>
+
+                <!-- Action Buttons (Theme Toggle, Resume Trigger, Mobile Menu Toggle) -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Dark / Light Mode Toggle -->
+                    <button id="theme-toggle" aria-label="Toggle Dark Mode" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                        <i id="theme-icon" class="fa-solid fa-sun text-base"></i>
+                    </button>
+
+                    <!-- Quick Resume Modal Button (Desktop) -->
+                    <button onclick="openResumeModal()" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold bg-primary-600 hover:bg-primary-700 text-white shadow-sm shadow-primary-500/25 transition-all active:scale-95">
+                        <i class="fa-regular fa-file-lines"></i>
+                        <span>Resume</span>
+                    </button>
+
+                    <!-- Mobile Hamburger Menu Button -->
+                    <button id="mobile-menu-btn" aria-label="Open Navigation Menu" class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                        <i id="mobile-menu-icon" class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 pt-2 pb-6 space-y-2 shadow-xl">
+            <a href="#about" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">About</a>
+            <a href="#education" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Education</a>
+            <a href="#skills" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Technical Skills</a>
+            <a href="#projects" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Projects</a>
+            <a href="#contact" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Contact</a>
+            <div class="pt-2">
+                <button onclick="openResumeModal(); toggleMobileMenu(false);" class="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-base font-semibold bg-primary-600 text-white shadow-md">
+                    <i class="fa-regular fa-file-lines"></i>
+                    <span>View & Download Resume</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- =========================================================================
+         2. HERO / INTRODUCTION SECTION
+         ========================================================================= -->
+    <main id="home" class="pt-28 pb-20 sm:pt-36 sm:pb-28 relative overflow-hidden">
+        <!-- Decorative Ambient Background Blurs -->
+        <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[36rem] h-[24rem] bg-gradient-to-tr from-primary-500/20 via-accent-500/15 to-transparent rounded-full blur-3xl"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Column: Intro Copy & CTAs -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <!-- Availability Pill -->
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary-50 dark:bg-primary-950/60 border border-primary-200/80 dark:border-primary-800/70 text-primary-700 dark:text-primary-300 text-xs sm:text-sm font-medium">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span>Open to Software Engineering & AI Opportunities</span>
+                    </div>
+
+                    <!-- CUSTOMIZE: Update your headline & bio below if desired -->
+                    <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-slate-900 dark:text-white leading-[1.15]">
+                        Hi, I'm <span class="bg-gradient-to-r from-primary-600 via-indigo-500 to-accent-500 bg-clip-text text-transparent">Akash M</span>
+                    </h1>
+
+                    <p class="font-display font-semibold text-xl sm:text-2xl text-slate-700 dark:text-slate-200">
+                        Full-Stack Developer &amp; AI Enthusiast
+                    </p>
+
+                    <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        I design and build high-performance web applications, intuitive user interfaces, and intelligent AI-powered tools. Passionate about clean architecture, modern cloud deployment, and turning complex problems into elegant digital experiences.
+                    </p>
+
+                    <!-- Primary & Secondary CTA Buttons -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4 pt-2">
+                        <a href="#projects" class="px-6 py-3.5 rounded-xl font-semibold text-sm sm:text-base bg-primary-600 hover:bg-primary-700 text-white shadow-lg shadow-primary-600/25 transition-all hover:-translate-y-0.5 flex items-center gap-2">
+                            <span>View Projects</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+
+                        <button onclick="openResumeModal()" class="px-6 py-3.5 rounded-xl font-semibold text-sm sm:text-base bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-800 shadow-sm transition-all hover:-translate-y-0.5 flex items-center gap-2">
+                            <i class="fa-solid fa-download text-primary-600 dark:text-primary-400"></i>
+                            <span>Download Resume</span>
+                        </button>
+
+                        <a href="#contact" class="px-5 py-3.5 rounded-xl font-semibold text-sm sm:text-base text-slate-700 dark:text-slate-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+                            Contact Me
+                        </a>
+                    </div>
+
+                    <!-- Social Links Bar -->
+                    <div class="pt-4 flex items-center justify-center lg:justify-start gap-4">
+                        <span class="text-xs uppercase tracking-wider font-semibold text-slate-400 dark:text-slate-500">Connect:</span>
+                        <a href="https://github.com/akashm6688" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-300 hover:border-primary-500 hover:text-primary-600 dark:hover:text-primary-400 transition-all">
+                            <i class="fa-brands fa-github text-lg"></i>
+                        </a>
+                        <!-- CUSTOMIZE: Replace '#' with your actual LinkedIn profile URL -->
+                        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-300 hover:border-primary-500 hover:text-primary-600 dark:hover:text-primary-400 transition-all">
+                            <i class="fa-brands fa-linkedin-in text-lg"></i>
+                        </a>
+                        <!-- CUSTOMIZE: Replace with your actual email address -->
+                        <a href="mailto:akash.m@example.com" aria-label="Send Email" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-300 hover:border-primary-500 hover:text-primary-600 dark:hover:text-primary-400 transition-all">
+                            <i class="fa-regular fa-envelope text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Column: Developer Profile Visual Card -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-md">
+                        <!-- Glow backdrop -->
+                        <div class="absolute -inset-1 rounded-3xl bg-gradient-to-tr from-primary-600 to-accent-500 opacity-25 blur-xl"></div>
+                        
+                        <div class="relative rounded-3xl bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-2xl">
+                            <!-- Top terminal dots -->
+                            <div class="flex items-center justify-between pb-5 mb-5 border-b border-slate-100 dark:border-slate-800">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                                    <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                                    <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                                </div>
+                                <span class="text-xs font-mono text-slate-400">akashm6688.config.ts</span>
+                            </div>
+
+                            <!-- Avatar & Quick Info -->
+                            <div class="flex items-center gap-4 mb-6">
+                                <!-- CUSTOMIZE: Replace the placeholder avatar image URL below with your own headshot if desired -->
+                                <img src="https://placehold.co/160x160/4f46e5/ffffff?text=AM" 
+                                     onerror="this.src='https://placehold.co/160x160/312e81/ffffff?text=Akash'"
+                                     alt="Akash M Avatar" 
+                                     class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover ring-2 ring-primary-500/40 shadow-md">
+                                <div>
+                                    <h2 class="font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white">Akash M</h2>
+                                    <p class="text-sm text-primary-600 dark:text-primary-400 font-medium">@akashm6688</p>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 flex items-center gap-1.5">
+                                        <i class="fa-solid fa-location-dot text-accent-500"></i>
+                                        <!-- CUSTOMIZE: Update your city/location -->
+                                        <span>India</span>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Code-styled Developer Summary -->
+                            <div class="rounded-2xl bg-slate-950 text-slate-200 p-4 font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto border border-slate-800">
+                                <p><span class="text-primary-400">const</span> <span class="text-accent-400">developer</span> = {</p>
+                                <p class="pl-4">name: <span class="text-amber-300">'Akash M'</span>,</p>
+                                <p class="pl-4">focus: [<span class="text-amber-300">'Full-Stack'</span>, <span class="text-amber-300">'GenAI'</span>],</p>
+                                <p class="pl-4">stack: [<span class="text-amber-300">'React'</span>, <span class="text-amber-300">'Node.js'</span>, <span class="text-amber-300">'Python'</span>],</p>
+                                <p class="pl-4">github: <span class="text-emerald-400">'github.com/akashm6688'</span></p>
+                                <p>};</p>
+                            </div>
+
+                            <!-- Mini Stats -->
+                            <div class="grid grid-cols-3 gap-3 mt-6 pt-5 border-t border-slate-100 dark:border-slate-800 text-center">
+                                <div>
+                                    <p class="font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white">10+</p>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">Projects Built</p>
+                                </div>
+                                <div>
+                                    <p class="font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white">15+</p>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">Technologies</p>
+                                </div>
+                                <div>
+                                    <p class="font-display font-bold text-lg sm:text-xl text-primary-600 dark:text-primary-400">100%</p>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">Commitment</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- =========================================================================
+         3. ABOUT & EDUCATION SECTION
+         ========================================================================= -->
+    <section id="about" class="py-20 bg-white dark:bg-slate-900/50 border-y border-slate-200/70 dark:border-slate-800/70">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                <!-- About Summary -->
+                <div class="lg:col-span-5 space-y-5">
+                    <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-primary-600 dark:text-primary-400">
+                        <span class="w-6 h-0.5 bg-primary-600 dark:bg-primary-400"></span>
+                        <span>About Me</span>
+                    </div>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900 dark:text-white">
+                        Bridging Modern Web Engineering &amp; Applied AI
+                    </h2>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                        I am a passionate developer focused on crafting scalable full-stack web applications and integrating Generative AI workflows into everyday software. Whether architecting responsive frontends or building RESTful APIs, I prioritize maintainability, speed, and user delight.
+                    </p>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                        Currently exploring LLM orchestration, cloud-native deployments on Vercel, and modern TypeScript ecosystems.
+                    </p>
+                </div>
+
+                <!-- Education Timeline -->
+                <div id="education" class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-accent-600 dark:text-accent-400">
+                        <span class="w-6 h-0.5 bg-accent-600 dark:bg-accent-400"></span>
+                        <span>Education</span>
+                    </div>
+                    <h3 class="font-display font-bold text-2xl sm:text-3xl text-slate-900 dark:text-white">
+                        Academic Background
+                    </h3>
+
+                    <!-- CUSTOMIZE: Update your exact University Name, Degree, Years, and CGPA/Percentage below -->
+                    <div class="relative pl-6 sm:pl-8 border-l-2 border-primary-200 dark:border-primary-900 space-y-6">
+                        
+                        <!-- Education Entry 1 -->
+                        <div class="relative rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm hover:border-primary-400 dark:hover:border-primary-600 transition-colors">
+                            <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-primary-600 ring-4 ring-white dark:ring-slate-950"></span>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-primary-100 dark:bg-primary-950 text-primary-700 dark:text-primary-300">
+                                    2022 – 2026 <!-- CUSTOMIZE: Update graduation years -->
+                                </span>
+                                <span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                                    CGPA: 8.8 / 10.0 <!-- CUSTOMIZE: Update your GPA/Percentage -->
+                                </span>
+                            </div>
+                            <h4 class="font-display font-bold text-lg sm:text-xl text-slate-900 dark:text-white">
+                                Bachelor of Technology (B.Tech) in Computer Science &amp; Engineering
+                            </h4>
+                            <p class="text-sm font-medium text-slate-600 dark:text-slate-300 mt-1">
+                                <!-- CUSTOMIZE: Replace with your exact College / University name -->
+                                Your University / Institute of Technology
+                            </p>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 mt-3 leading-relaxed">
+                                Relevant Coursework: Data Structures &amp; Algorithms, Operating Systems, Database Management Systems, Artificial Intelligence, Machine Learning, and Full-Stack Web Development.
+                            </p>
+                        </div>
+
+                        <!-- Education Entry 2 -->
+                        <div class="relative rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm hover:border-primary-400 dark:hover:border-primary-600 transition-colors">
+                            <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-accent-500 ring-4 ring-white dark:ring-slate-950"></span>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                                    2020 – 2022 <!-- CUSTOMIZE: Update years -->
+                                </span>
+                                <span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                                    Percentage: 92% <!-- CUSTOMIZE: Update score -->
+                                </span>
+                            </div>
+                            <h4 class="font-display font-bold text-lg text-slate-900 dark:text-white">
+                                Higher Secondary Education (Class XII – Science &amp; Mathematics)
+                            </h4>
+                            <p class="text-sm font-medium text-slate-600 dark:text-slate-300 mt-1">
+                                <!-- CUSTOMIZE: Replace with your School / Junior College name -->
+                                Senior Secondary Public School
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         4. TECHNICAL SKILLS SECTION
+         ========================================================================= -->
+    <section id="skills" class="py-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+                <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-primary-600 dark:text-primary-400">
+                    <span>Tech Stack</span>
+                </div>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900 dark:text-white">
+                    Technical Skills &amp; Tools
+                </h2>
+                <p class="text-slate-600 dark:text-slate-400">
+                    A curated toolkit of languages, frameworks, and cloud platforms I use to take ideas from concept to production.
+                </p>
+            </div>
+
+            <!-- 4 Categorized Skill Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Category 1: Frontend -->
+                <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-laptop-code"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-4">Frontend</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">HTML5 &amp; CSS3</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">JavaScript (ES6+)</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">TypeScript</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">React.js</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Next.js</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Tailwind CSS</span>
+                    </div>
+                </div>
+
+                <!-- Category 2: Backend -->
+                <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-teal-50 dark:bg-teal-950/70 text-teal-600 dark:text-teal-400 flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-server"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-4">Backend</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Node.js</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Express.js</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Python</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">FastAPI</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">REST APIs</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">JWT Auth</span>
+                    </div>
+                </div>
+
+                <!-- Category 3: AI & Machine Learning -->
+                <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-purple-50 dark:bg-purple-950/70 text-purple-600 dark:text-purple-400 flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-4">AI &amp; Tools</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Google AI Studio</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Gemini API</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Prompt Engineering</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">LangChain</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Scikit-Learn</span>
+                    </div>
+                </div>
+
+                <!-- Category 4: Databases & DevOps -->
+                <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-amber-50 dark:bg-amber-950/70 text-amber-600 dark:text-amber-400 flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-database"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-4">Databases &amp; Cloud</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">MongoDB</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">PostgreSQL</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Firebase</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Git &amp; GitHub</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Vercel</span>
+                        <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Docker</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         5. PROJECTS SHOWCASE SECTION (WITH CATEGORY FILTER)
+         ========================================================================= -->
+    <section id="projects" class="py-20 bg-white dark:bg-slate-900/50 border-y border-slate-200/70 dark:border-slate-800/70">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div class="space-y-3">
+                    <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-primary-600 dark:text-primary-400">
+                        <span>Featured Work</span>
+                    </div>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900 dark:text-white">
+                        Selected Projects
+                    </h2>
+                    <p class="text-slate-600 dark:text-slate-400 max-w-xl">
+                        Explore full-stack web applications and AI-powered tools. Source code is hosted on my GitHub profile.
+                    </p>
+                </div>
+
+                <!-- Interactive Filter Buttons -->
+                <div class="inline-flex p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 self-start">
+                    <button onclick="filterProjects('all')" data-filter="all" class="filter-btn active px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-primary-600 dark:text-primary-400 shadow-sm transition-all">
+                        All Projects
+                    </button>
+                    <button onclick="filterProjects('web')" data-filter="web" class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all">
+                        Full-Stack Web
+                    </button>
+                    <button onclick="filterProjects('ai')" data-filter="ai" class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all">
+                        AI / ML
+                    </button>
+                </div>
+            </div>
+
+            <!-- Projects Grid -->
+            <!-- CUSTOMIZE: Update project titles, descriptions, live Vercel demo URLs, and specific GitHub repository links below -->
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- Project Card 1 (AI / Web) -->
+                <article data-category="ai web" class="project-card group rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl hover:border-primary-400/60 transition-all duration-300 flex flex-col">
+                    <div class="relative h-48 sm:h-56 bg-gradient-to-br from-indigo-600 via-primary-600 to-teal-500 p-6 flex flex-col justify-between overflow-hidden">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white/20 backdrop-blur-md text-white">
+                                AI &amp; Full-Stack
+                            </span>
+                            <i class="fa-solid fa-robot text-white/40 text-3xl group-hover:scale-110 transition-transform"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-2xl text-white">Gemini AI Study &amp; Code Assistant</h3>
+                            <p class="text-indigo-100 text-xs mt-1">Powered by Google AI Studio &amp; Gemini API</p>
+                        </div>
+                    </div>
+                    <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-6">
+                        <div class="space-y-4">
+                            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+                                An intelligent web assistant that summarizes technical documents, explains complex algorithms step-by-step, and generates unit tests in real time with streaming responses.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-primary-50 dark:bg-primary-950/60 text-primary-700 dark:text-primary-300">Next.js</span>
+                                <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-primary-50 dark:bg-primary-950/60 text-primary-700 dark:text-primary-300">Gemini API</span>
+                                <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-primary-50 dark:bg-primary-950/60 text-primary-700 dark:text-primary-300">Tailwind CSS</span>
+                                <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-primary-50 dark:bg-primary-950/60 text-primary-700 dark:text-primary-300">Vercel</span>
+                            </div>
+                        </div>
+                        <div class="pt-4 border-t border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-4">
+                            <!-- CUSTOMIZE: Point to exact repo URL on https://github.com/akashm6688 -->
+                            <a href="https://github.com/akashm6688" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+                                <i class="fa-brands fa-github text-base"></i>
+                                <span>Source Code</span>
+                            </a>
+                            <!-- CUSTOMIZE: Point to live Vercel deployment URL -->
+                            <a href="https://github.com/akashm6688" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-primary-600 hover:bg-primary-700 text-white transition-colors">
+                                <span>Live Demo</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project Card 2 (Full-Stack Web) -->
+                <article data-category="web" class="project-card group rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl hover:border-primary-400/60 transition-all duration-300 flex flex-col">
+                    <div class="relative h-48 sm:h-56 bg-gradient-to-br from-slate-800 via-slate-900 to-indigo-950 p-6 flex flex-col justify-between overflow-hidden">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white/15 backdrop-blur-md text-white">
+                                Full-Stack Web
+                            </span>
+                            <i class="fa-solid fa-layer-group text-white/30 text-3xl group-hover:scale-110 transition-transform"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-2xl text-white">TaskFlow Collaborative Workspace</h3>
+                            <p class="text-slate-300 text-xs mt-1">Real-time Kanban &amp; Sprint Management</p>
+                        </div>
+                    </div>
+                    <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-6">
+                        <div class="space-y-4">
+                            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+                                A responsive project management dashboard featuring drag-and-drop task boards, role-based team authentication, deadline analytics, and instant cloud synchronization.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-primary-50 dark:bg-primary-950/60 text-primary-700 dark:text-primary-300">React</span>
+                                <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-primary-50 dark:bg-primary-950/60 text-primary-700 dark:text-primary-300">Node.js</span>
+                                <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-primary-50 dark:bg-primary-950/60 text-primary-700 dark:text-primary-300">MongoDB</span>
+                                <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-primary-50 dark:bg-primary-950/60 text-primary-700 dark:text-primary-300">Express</span>
+                            </div>
+                        </div>
+                        <div class="pt-4 border-t border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-4">
+                            <a href="https://github.com/akashm6688" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+                                <i class="fa-brands fa-github text-base"></i>
+                                <span>Source Code</span>
+                            </a>
+                            <a href="https://github.com/akashm6688" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-primary-600 hover:bg-primary-700 text-white transition-colors">
+                                <span>Live Demo</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project Card 3 (AI / ML) -->
+                <article data-category="ai" class="project-card group rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl hover:border-primary-400/60 transition-all duration-300 flex flex-col">
+                    <div class="relative h-48 sm:h-56 bg-gradient-to-br from-teal-600 via-emerald-600 to-cyan-700 p-6 flex flex-col justify-between overflow-hidden">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white/20 backdrop-blur-md text-white">
+                                AI / Machine Learning
+                            </span>
+                            <i class="fa-solid fa-wand-magic-sparkles text-white/40 text-3xl group-hover:scale-110 transition-transform"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-2xl text-white">Smart Resume ATS Analyzer</h3>
+                            <p class="text-teal-100 text-xs mt-1">NLP Keyword &amp; Job Fit Scoring Engine</p>
+                        </div>
+                    </div>
+                    <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-6">
+                        <div class="space-y-4">
+                            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+                                Evaluates resumes against target job descriptions using semantic embeddings and LLM feedback, highlighting missing technical skills and suggesting tailored bullet improvements.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-primary-50 dark:bg-primary-950/60 text-primary-700 dark:text-primary-300">Python</span>
+                                <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-primary-50 dark:bg-primary-950/60 text-primary-700 dark:text-primary-300">FastAPI</span>
+                                <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-primary-50 dark:bg-primary-950/60 text-primary-700 dark:text-primary-300">React</span>
+                                <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-primary-50 dark:bg-primary-950/60 text-primary-700 dark:text-primary-300">NLP</span>
+                            </div>
+                        </div>
+                        <div class="pt-4 border-t border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-4">
+                            <a href="https://github.com/akashm6688" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+                                <i class="fa-brands fa-github text-base"></i>
+                                <span>Source Code</span>
+                            </a>
+                            <a href="https://github.com/akashm6688" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-primary-600 hover:bg-primary-700 text-white transition-colors">
+                                <span>Live Demo</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project Card 4 (Full-Stack Web) -->
+                <article data-category="web" class="project-card group rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl hover:border-primary-400/60 transition-all duration-300 flex flex-col">
+                    <div class="relative h-48 sm:h-56 bg-gradient-to-br from-purple-700 via-indigo-700 to-blue-700 p-6 flex flex-col justify-between overflow-hidden">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white/20 backdrop-blur-md text-white">
+                                Web Application
+                            </span>
+                            <i class="fa-solid fa-chart-line text-white/40 text-3xl group-hover:scale-110 transition-transform"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-2xl text-white">FinTrack Personal Expense Insights</h3>
+                            <p class="text-purple-100 text-xs mt-1">Interactive Budget &amp; Savings Visualizer</p>
+                        </div>
+                    </div>
+                    <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-6">
+                        <div class="space-y-4">
+                            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+                                A clean personal finance tracker with dynamic spending category charts, monthly savings goal alerts, CSV export, and dark-mode responsive UI.
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-primary-50 dark:bg-primary-950/60 text-primary-700 dark:text-primary-300">TypeScript</span>
+                                <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-primary-50 dark:bg-primary-950/60 text-primary-700 dark:text-primary-300">React</span>
+                                <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-primary-50 dark:bg-primary-950/60 text-primary-700 dark:text-primary-300">PostgreSQL</span>
+                                <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-primary-50 dark:bg-primary-950/60 text-primary-700 dark:text-primary-300">Chart.js</span>
+                            </div>
+                        </div>
+                        <div class="pt-4 border-t border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-4">
+                            <a href="https://github.com/akashm6688" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+                                <i class="fa-brands fa-github text-base"></i>
+                                <span>Source Code</span>
+                            </a>
+                            <a href="https://github.com/akashm6688" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-primary-600 hover:bg-primary-700 text-white transition-colors">
+                                <span>Live Demo</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+
+            <!-- View More on GitHub Banner -->
+            <div class="mt-12 text-center">
+                <a href="https://github.com/akashm6688" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl font-semibold text-sm bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:opacity-90 transition-opacity shadow-md">
+                    <i class="fa-brands fa-github text-lg"></i>
+                    <span>Explore All Repositories on GitHub (@akashm6688)</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         6. DEDICATED RESUME CALLOUT BANNER
+         ========================================================================= -->
+    <section id="resume" class="py-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="rounded-3xl bg-gradient-to-r from-primary-600 via-indigo-600 to-accent-600 p-8 sm:p-12 text-white shadow-xl flex flex-col lg:flex-row items-center justify-between gap-8">
+                <div class="space-y-3 text-center lg:text-left max-w-2xl">
+                    <h2 class="font-display font-bold text-2xl sm:text-3xl">
+                        Want a Printable Copy of My Resume?
+                    </h2>
+                    <p class="text-indigo-100 text-sm sm:text-base leading-relaxed">
+                        Preview my structured curriculum vitae right in your browser or save it directly as a PDF for your hiring team.
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center justify-center gap-4 shrink-0">
+                    <button onclick="openResumeModal()" class="px-6 py-3.5 rounded-xl font-semibold text-sm sm:text-base bg-white text-primary-700 hover:bg-indigo-50 shadow-lg transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-eye"></i>
+                        <span>Preview Resume</span>
+                    </button>
+                    <button onclick="openResumeModal(true)" class="px-6 py-3.5 rounded-xl font-semibold text-sm sm:text-base bg-slate-950/30 hover:bg-slate-950/40 text-white border border-white/25 backdrop-blur-sm transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-print"></i>
+                        <span>Save as PDF</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         7. CONTACT INFORMATION & INTERACTIVE FORM SECTION
+         ========================================================================= -->
+    <section id="contact" class="py-20 bg-white dark:bg-slate-900/50 border-t border-slate-200/70 dark:border-slate-800/70">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+                <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-primary-600 dark:text-primary-400">
+                    <span>Get In Touch</span>
+                </div>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-slate-900 dark:text-white">
+                    Let's Build Something Great Together
+                </h2>
+                <p class="text-slate-600 dark:text-slate-400">
+                    Have a project idea, internship, or full-time opportunity? Drop a message or reach out directly via GitHub or email.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                <!-- Direct Contact Details Card -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 space-y-6">
+                        <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white">Contact Information</h3>
+                        
+                        <!-- Email -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-primary-100 dark:bg-primary-950 text-primary-600 dark:text-primary-400 flex items-center justify-center shrink-0">
+                                <i class="fa-regular fa-envelope text-lg"></i>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Email</p>
+                                <!-- CUSTOMIZE: Update with your real email address -->
+                                <a id="contact-email-text" href="mailto:akash.m@example.com" class="text-sm sm:text-base font-medium text-slate-900 dark:text-white hover:text-primary-600 dark:hover:text-primary-400 break-all">
+                                    akash.m@example.com
+                                </a>
+                                <button onclick="copyEmail()" class="mt-1 block text-xs font-semibold text-primary-600 dark:text-primary-400 hover:underline">
+                                    <i class="fa-regular fa-copy mr-1"></i>Copy email address
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- GitHub -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-slate-200/80 dark:bg-slate-800 text-slate-800 dark:text-slate-200 flex items-center justify-center shrink-0">
+                                <i class="fa-brands fa-github text-lg"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">GitHub</p>
+                                <a href="https://github.com/akashm6688" target="_blank" rel="noopener noreferrer" class="text-sm sm:text-base font-medium text-slate-900 dark:text-white hover:text-primary-600 dark:hover:text-primary-400">
+                                    github.com/akashm6688
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- LinkedIn -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-blue-100 dark:bg-blue-950 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+                                <i class="fa-brands fa-linkedin-in text-lg"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">LinkedIn</p>
+                                <!-- CUSTOMIZE: Update with your LinkedIn URL -->
+                                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="text-sm sm:text-base font-medium text-slate-900 dark:text-white hover:text-primary-600 dark:hover:text-primary-400">
+                                    linkedin.com/in/akash-m
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Location -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-location-dot text-lg"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Location</p>
+                                <!-- CUSTOMIZE: Update your city/state -->
+                                <p class="text-sm sm:text-base font-medium text-slate-900 dark:text-white">
+                                    India (Open to Remote &amp; On-site)
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Contact Form -->
+                <div class="lg:col-span-7">
+                    <form id="contact-form" novalidate class="rounded-3xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 space-y-5 shadow-sm">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="sender-name" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Your Name *</label>
+                                <input type="text" id="sender-name" name="name" required placeholder="Jane Doe" class="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all">
+                            </div>
+                            <div>
+                                <label for="sender-email" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Email Address *</label>
+                                <input type="email" id="sender-email" name="email" required placeholder="jane@company.com" class="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="sender-subject" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Subject *</label>
+                            <input type="text" id="sender-subject" name="subject" required placeholder="Project Inquiry / Job Opportunity" class="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all">
+                        </div>
+
+                        <div>
+                            <label for="sender-message" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Message *</label>
+                            <textarea id="sender-message" name="message" rows="4" required placeholder="Hi Akash, I'd love to connect regarding..." class="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-xl font-semibold text-sm sm:text-base bg-primary-600 hover:bg-primary-700 text-white shadow-lg shadow-primary-600/25 transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>Send Message</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         8. FOOTER
+         ========================================================================= -->
+    <footer class="py-10 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
+            <p>&copy; <span id="current-year"></span> Akash M. Built with Google AI Studio &amp; deployed on Vercel.</p>
+            <div class="flex items-center gap-5">
+                <a href="https://github.com/akashm6688" target="_blank" rel="noopener noreferrer" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">GitHub</a>
+                <a href="#projects" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Projects</a>
+                <button onclick="openResumeModal()" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Resume</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =========================================================================
+         9. INTERACTIVE RESUME PREVIEW & PRINT MODAL
+         ========================================================================= -->
+    <div id="resume-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm overflow-y-auto p-4 sm:p-6 lg:p-10">
+        <div class="max-w-3xl mx-auto bg-white text-slate-900 rounded-2xl shadow-2xl overflow-hidden my-4">
+            <!-- Modal Action Bar (Hidden when printing) -->
+            <div class="no-print bg-slate-100 px-6 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                <span class="font-display font-bold text-sm text-slate-700 flex items-center gap-2">
+                    <i class="fa-regular fa-file-pdf text-rose-600 text-lg"></i>
+                    Curriculum Vitae — Akash M
+                </span>
+                <div class="flex items-center gap-2.5">
+                    <button onclick="window.print()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-primary-600 hover:bg-primary-700 text-white shadow-sm transition-colors flex items-center gap-2">
+                        <i class="fa-solid fa-print"></i>
+                        <span>Print / Save as PDF</span>
+                    </button>
+                    <button onclick="closeResumeModal()" aria-label="Close Resume Modal" class="p-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 transition-colors">
+                        <i class="fa-solid fa-xmark text-base"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Printable Resume Content -->
+            <!-- CUSTOMIZE: Edit your resume details below so visitors get an accurate PDF -->
+            <div class="p-6 sm:p-10 space-y-6 text-slate-800">
+                <!-- Header -->
+                <div class="border-b-2 border-slate-900 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                    <div>
+                        <h1 class="font-display font-extrabold text-3xl text-slate-950 tracking-tight">AKASH M</h1>
+                        <p class="text-base font-semibold text-primary-700 mt-0.5">Full-Stack Developer &amp; AI Enthusiast</p>
+                    </div>
+                    <div class="text-xs sm:text-sm text-slate-600 space-y-1 sm:text-right">
+                        <p>Email: akash.m@example.com</p>
+                        <p>GitHub: github.com/akashm6688</p>
+                        <p>Location: India</p>
+                    </div>
+                </div>
+
+                <!-- Summary -->
+                <div>
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-slate-500 mb-1.5">Professional Summary</h2>
+                    <p class="text-sm text-slate-700 leading-relaxed">
+                        Results-driven Computer Science undergraduate and Full-Stack Developer experienced in building modern, responsive web applications using React, Next.js, Node.js, and Python, with hands-on integration of Generative AI APIs.
+                    </p>
+                </div>
+
+                <!-- Education -->
+                <div>
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Education</h2>
+                    <div class="flex justify-between items-baseline">
+                        <div>
+                            <h3 class="font-bold text-sm text-slate-900">B.Tech in Computer Science &amp; Engineering</h3>
+                            <p class="text-xs text-slate-600">Your University / Institute of Technology</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-xs font-semibold text-slate-800">2022 – 2026</span>
+                            <p class="text-xs text-slate-600">CGPA: 8.8 / 10.0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Technical Skills -->
+                <div>
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Technical Skills</h2>
+                    <div class="text-sm text-slate-700 space-y-1">
+                        <p><strong class="text-slate-900">Languages:</strong> JavaScript (ES6+), TypeScript, Python, SQL, HTML5, CSS3</p>
+                        <p><strong class="text-slate-900">Frameworks &amp; Libraries:</strong> React.js, Next.js, Node.js, Express.js, FastAPI, Tailwind CSS</p>
+                        <p><strong class="text-slate-900">AI &amp; Cloud Tools:</strong> Google AI Studio, Gemini API, LangChain, MongoDB, PostgreSQL, Git, GitHub, Vercel</p>
+                    </div>
+                </div>
+
+                <!-- Key Projects -->
+                <div>
+                    <h2 class="text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Key Projects</h2>
+                    <div class="space-y-3 text-sm">
+                        <div>
+                            <div class="flex justify-between font-bold text-slate-900">
+                                <span>Gemini AI Study &amp; Code Assistant</span>
+                                <span class="text-xs font-normal text-slate-500">Next.js, Gemini API, Tailwind</span>
+                            </div>
+                            <p class="text-xs text-slate-700 mt-0.5">Built a streaming AI web app for document summarization, code explanation, and automated test generation.</p>
+                        </div>
+                        <div>
+                            <div class="flex justify-between font-bold text-slate-900">
+                                <span>TaskFlow Collaborative Workspace</span>
+                                <span class="text-xs font-normal text-slate-500">React, Node.js, Express, MongoDB</span>
+                            </div>
+                            <p class="text-xs text-slate-700 mt-0.5">Developed a full-stack Kanban board with JWT authentication, real-time task updates, and sprint analytics.</p>
+                        </div>
+                        <div>
+                            <div class="flex justify-between font-bold text-slate-900">
+                                <span>Smart Resume ATS Analyzer</span>
+                                <span class="text-xs font-normal text-slate-500">Python, FastAPI, React, NLP</span>
+                            </div>
+                            <p class="text-xs text-slate-700 mt-0.5">Created an NLP-powered tool that scores resume-to-job compatibility and recommends actionable keyword optimizations.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================================
+         10. CUSTOM TOAST NOTIFICATION CONTAINER (NO NATIVE ALERT())
+         ========================================================================= -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- =========================================================================
+         JAVASCRIPT INTERACTIVITY
+         ========================================================================= -->
+    <script>
+        // 1. Set Dynamic Copyright Year
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // 2. Dark / Light Theme Toggle with LocalStorage Persistence
+        const htmlEl = document.documentElement;
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+
+        function applyTheme(theme) {
+            if (theme === 'dark') {
+                htmlEl.classList.add('dark');
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+            } else {
+                htmlEl.classList.remove('dark');
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+            }
+        }
+
+        // Initialize theme
+        const savedTheme = localStorage.getItem('portfolio-theme') || 'dark';
+        applyTheme(savedTheme);
+
+        themeToggleBtn.addEventListener('click', () => {
+            const isDark = htmlEl.classList.contains('dark');
+            const nextTheme = isDark ? 'light' : 'dark';
+            localStorage.setItem('portfolio-theme', nextTheme);
+            applyTheme(nextTheme);
+        });
+
+        // 3. Mobile Navigation Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+
+        function toggleMobileMenu(forceState) {
+            const isOpen = typeof forceState === 'boolean' ? !forceState : !mobileMenu.classList.contains('hidden');
+            if (isOpen) {
+                mobileMenu.classList.add('hidden');
+                mobileMenuIcon.classList.replace('fa-xmark', 'fa-bars');
+            } else {
+                mobileMenu.classList.remove('hidden');
+                mobileMenuIcon.classList.replace('fa-bars', 'fa-xmark');
+            }
+        }
+
+        mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => toggleMobileMenu(false));
+        });
+
+        // 4. Interactive Project Category Filtering
+        function filterProjects(category) {
+            const cards = document.querySelectorAll('.project-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+
+            buttons.forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.classList.add('bg-white', 'dark:bg-slate-900', 'text-primary-600', 'dark:text-primary-400', 'shadow-sm');
+                    btn.classList.remove('text-slate-600', 'dark:text-slate-300');
+                } else {
+                    btn.classList.remove('bg-white', 'dark:bg-slate-900', 'text-primary-600', 'dark:text-primary-400', 'shadow-sm');
+                    btn.classList.add('text-slate-600', 'dark:text-slate-300');
+                }
+            });
+
+            cards.forEach(card => {
+                const categories = card.dataset.category.split(' ');
+                if (category === 'all' || categories.includes(category)) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // 5. Resume Modal Controls
+        const resumeModal = document.getElementById('resume-modal');
+
+        function openResumeModal(triggerPrint = false) {
+            resumeModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            if (triggerPrint) {
+                setTimeout(() => window.print(), 300);
+            }
+        }
+
+        function closeResumeModal() {
+            resumeModal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // Close modal when clicking backdrop or pressing Escape
+        resumeModal.addEventListener('click', (e) => {
+            if (e.target === resumeModal) closeResumeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !resumeModal.classList.contains('hidden')) {
+                closeResumeModal();
+            }
+        });
+
+        // 6. Toast Notification Helper
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bgClass = type === 'error'
+                ? 'bg-rose-600 text-white'
+                : 'bg-slate-900 dark:bg-white text-white dark:text-slate-900';
+            const iconClass = type === 'error'
+                ? 'fa-circle-exclamation'
+                : 'fa-circle-check text-emerald-400 dark:text-emerald-600';
+
+            toast.className = `pointer-events-auto flex items-center gap-3 px-5 py-3.5 rounded-2xl shadow-xl text-sm font-medium transform transition-all duration-300 translate-y-2 opacity-0 ${bgClass}`;
+            toast.innerHTML = `<i class="fa-solid ${iconClass} text-base"></i><span>${message}</span>`;
+
+            container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        // 7. Copy Email Utility (iFrame-safe fallback)
+        function copyEmail() {
+            const email = document.getElementById('contact-email-text').textContent.trim();
+            const tempInput = document.createElement('input');
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast(`Copied ${email} to clipboard!`);
+        }
+
+        // 8. Contact Form Validation & Submission Feedback
+        const contactForm = document.getElementById('contact-form');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('sender-name').value.trim();
+            const email = document.getElementById('sender-email').value.trim();
+            const subject = document.getElementById('sender-subject').value.trim();
+            const message = document.getElementById('sender-message').value.trim();
+
+            if (!name || !email || !subject || !message) {
+                showToast('Please fill out all required fields.', 'error');
+                return;
+            }
+
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                showToast('Please enter a valid email address.', 'error');
+                return;
+            }
+
+            // Simulate successful submission feedback
+            showToast(`Thanks ${name}! Your message has been sent to Akash M.`);
+            contactForm.reset();
+        });
+    </script>
+</body>
+</html>
